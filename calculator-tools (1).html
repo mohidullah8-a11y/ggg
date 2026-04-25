@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalcHub – All-in-One Calculator Tools</title>
+<meta name="description" content="Free online calculator tools: Basic, Scientific, Percentage, Loan, Age, BMI, GPA calculators. Fast, clean, mobile-friendly.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── CSS Variables ─── */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface2: #eef1f8;
+  --border: #e2e8f0;
+  --text: #1a1f36;
+  --text2: #5a6380;
+  --accent: #4f6ef7;
+  --accent2: #7c3aed;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(79,110,247,0.08);
+  --shadow-lg: 0 12px 40px rgba(79,110,247,0.14);
+  --transition: 0.22s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg: #0f1221;
+  --surface: #181d35;
+  --surface2: #1e2440;
+  --border: #2a3158;
+  --text: #e8ecf5;
+  --text2: #8893b5;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+/* ─── Reset & Base ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--transition),color var(--transition);line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:'Poppins',sans-serif;line-height:1.3}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,select{font-family:'Inter',sans-serif}
+a{text-decoration:none;color:inherit}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* ─── Navbar ─── */
+.navbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;backdrop-filter:blur(12px);transition:background var(--transition),border-color var(--transition)}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.25rem;color:var(--accent)}
+.nav-brand span.dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-block}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{padding:8px 14px;border-radius:10px;font-size:0.875rem;font-weight:500;color:var(--text2);transition:all var(--transition)}
+.nav-links a:hover,.nav-links a.active{background:var(--surface2);color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn{padding:6px 12px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text2);font-size:0.8rem;font-weight:600;transition:all var(--transition)}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn{width:40px;height:40px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--transition)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:8px;background:none;border:none}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all var(--transition)}
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;padding:16px;gap:4px;z-index:99}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+}
+
+/* ─── Hero ─── */
+.hero{padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(79,110,247,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--accent);margin-bottom:24px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;max-width:720px;margin:0 auto 20px;background:linear-gradient(135deg,var(--text) 30%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--text2);max-width:560px;margin:0 auto 36px}
+.hero-search{display:flex;align-items:center;gap:10px;max-width:460px;margin:0 auto;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);transition:border-color var(--transition)}
+.hero-search:focus-within{border-color:var(--accent)}
+.hero-search input{flex:1;border:none;outline:none;background:none;font-size:0.95rem;color:var(--text)}
+.hero-search input::placeholder{color:var(--text2)}
+.hero-search button{padding:10px 20px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-weight:600;font-size:0.875rem;transition:opacity var(--transition)}
+.hero-search button:hover{opacity:0.88}
+
+/* ─── Stats Bar ─── */
+.stats-bar{display:flex;justify-content:center;gap:48px;padding:28px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
+.stat{text-align:center}
+.stat-num{font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:700;color:var(--accent)}
+.stat-label{font-size:0.8rem;color:var(--text2);margin-top:2px}
+@media(max-width:600px){.stats-bar{gap:24px}.stat-num{font-size:1.2rem}}
+
+/* ─── Section ─── */
+.section{padding:60px 24px;max-width:1200px;margin:0 auto}
+.section-header{margin-bottom:40px}
+.section-header h2{font-size:1.75rem;font-weight:700;margin-bottom:8px}
+.section-header p{color:var(--text2);font-size:0.95rem}
+
+/* ─── Tool Grid ─── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.tool-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;cursor:pointer;transition:all var(--transition);position:relative;overflow:hidden}
+.tool-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity var(--transition)}
+.tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.tool-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px;position:relative;z-index:1}
+.tool-card h3{font-size:1.05rem;font-weight:600;margin-bottom:8px;position:relative;z-index:1}
+.tool-card p{font-size:0.85rem;color:var(--text2);line-height:1.6;position:relative;z-index:1}
+.tool-card .tool-arrow{position:absolute;bottom:20px;right:20px;width:32px;height:32px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all var(--transition)}
+.tool-card:hover .tool-arrow{background:var(--accent);color:#fff}
+
+/* ─── Page System ─── */
+.page{display:none;max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.page.active{display:block}
+#home-page{display:block;max-width:1200px;margin:0 auto;padding:0}
+.page-back{display:inline-flex;align-items:center;gap:8px;color:var(--text2);font-size:0.875rem;font-weight:500;margin-bottom:32px;padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;transition:all var(--transition)}
+.page-back:hover{border-color:var(--accent);color:var(--accent)}
+.calc-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)}
+.calc-header{margin-bottom:32px}
+.calc-header .calc-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
+.calc-header h2{font-size:1.5rem;font-weight:700}
+.calc-header p{color:var(--text2);font-size:0.875rem;margin-top:6px}
+
+/* ─── Form Controls ─── */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select{width:100%;padding:12px 16px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;font-size:0.95rem;color:var(--text);transition:border-color var(--transition);outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+.form-group select option{background:var(--surface)}
+
+/* ─── Buttons ─── */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{padding:12px 24px;border-radius:10px;font-size:0.875rem;font-weight:600;border:none;transition:all var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-secondary{background:var(--surface2);border:1.5px solid var(--border);color:var(--text2)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:8px 16px;font-size:0.8rem;border-radius:8px}
+
+/* ─── Result Box ─── */
+.result-box{margin-top:24px;background:linear-gradient(135deg,rgba(79,110,247,0.07),rgba(124,58,237,0.07));border:1.5px solid rgba(79,110,247,0.25);border-radius:14px;padding:24px;display:none}
+.result-box.show{display:block}
+.result-box .result-label{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);margin-bottom:8px}
+.result-box .result-value{font-family:'Inter',sans-serif;font-size:1.8rem;font-weight:600;color:var(--text)}
+.result-box .result-detail{font-size:0.85rem;color:var(--text2);margin-top:8px;line-height:1.7}
+.result-actions{display:flex;gap:8px;margin-top:16px}
+
+/* ─── Basic Calculator ─── */
+.calc-display{background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:20px 20px 16px;margin-bottom:16px;text-align:right}
+.calc-display .expr{font-size:0.85rem;color:var(--text2);min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calc-display .num{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.key{padding:16px;border-radius:12px;font-size:1rem;font-weight:600;border:none;transition:all var(--transition);font-family:'Inter',sans-serif}
+.key:hover{transform:translateY(-2px)}
+.key:active{transform:translateY(0) scale(0.95)}
+.key-num{background:var(--surface2);border:1.5px solid var(--border);color:var(--text)}
+.key-num:hover{border-color:var(--accent);color:var(--accent)}
+.key-op{background:rgba(79,110,247,0.12);color:var(--accent);border:1.5px solid rgba(79,110,247,0.25)}
+.key-op:hover{background:rgba(79,110,247,0.2)}
+.key-eq{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
+.key-eq:hover{opacity:0.88}
+.key-clr{background:rgba(239,68,68,0.12);color:var(--danger);border:1.5px solid rgba(239,68,68,0.2)}
+.key-clr:hover{background:rgba(239,68,68,0.2)}
+.key-span2{grid-column:span 2}
+
+/* ─── Scientific Calculator extra keys ─── */
+.sci-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+.key-sci{padding:12px 6px;border-radius:10px;font-size:0.8rem;font-weight:600;border:1.5px solid rgba(124,58,237,0.2);background:rgba(124,58,237,0.07);color:var(--accent2);transition:all var(--transition)}
+.key-sci:hover{background:rgba(124,58,237,0.15)}
+
+/* ─── Percentage Tool ─── */
+.perc-tabs{display:flex;gap:4px;background:var(--surface2);border-radius:12px;padding:4px;margin-bottom:24px}
+.perc-tab{flex:1;padding:10px;text-align:center;border-radius:10px;font-size:0.82rem;font-weight:600;color:var(--text2);transition:all var(--transition);cursor:pointer;border:none;background:none}
+.perc-tab.active{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+
+/* ─── Range Slider ─── */
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:var(--surface2);outline:none;transition:background var(--transition)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 2px 8px rgba(79,110,247,0.4)}
+.slider-row{display:flex;align-items:center;gap:16px;margin-top:10px}
+.slider-val{font-family:'Inter',sans-serif;font-weight:600;color:var(--accent);min-width:50px;text-align:right}
+
+/* ─── BMI Gauge ─── */
+.bmi-gauge{text-align:center;margin:20px 0}
+.bmi-gauge svg{overflow:visible}
+.bmi-categories{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.bmi-cat{padding:4px 12px;border-radius:99px;font-size:0.75rem;font-weight:600}
+.bmi-cat.uw{background:rgba(96,165,250,0.15);color:#3b82f6}
+.bmi-cat.nm{background:rgba(16,185,129,0.15);color:#10b981}
+.bmi-cat.ow{background:rgba(245,158,11,0.15);color:#f59e0b}
+.bmi-cat.ob{background:rgba(239,68,68,0.15);color:#ef4444}
+
+/* ─── Loan Chart ─── */
+.loan-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.breakdown-item{background:var(--surface2);border-radius:12px;padding:16px}
+.breakdown-item .bi-label{font-size:0.78rem;color:var(--text2);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.breakdown-item .bi-val{font-size:1.2rem;font-weight:600;font-family:'Inter',sans-serif}
+
+/* ─── GPA Table ─── */
+.gpa-table{width:100%;border-collapse:collapse;margin-top:16px}
+.gpa-table th,.gpa-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:0.875rem}
+.gpa-table th{font-weight:600;color:var(--text2);font-size:0.78rem;text-transform:uppercase;letter-spacing:.5px}
+.gpa-table tr:last-child td{border:none}
+.gpa-row-add{color:var(--accent);font-size:0.82rem;font-weight:600;cursor:pointer;padding:10px 0;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.gpa-row-add:hover{text-decoration:underline}
+.gpa-remove{background:none;border:none;color:var(--danger);font-size:1rem;cursor:pointer;padding:4px;border-radius:6px;transition:background var(--transition)}
+.gpa-remove:hover{background:rgba(239,68,68,0.1)}
+
+/* ─── Age Result ─── */
+.age-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.age-item{background:var(--surface2);border-radius:12px;padding:16px;text-align:center}
+.age-item .ai-num{font-size:1.4rem;font-weight:700;color:var(--accent);font-family:'Poppins',sans-serif}
+.age-item .ai-label{font-size:0.75rem;color:var(--text2);margin-top:4px}
+@media(max-width:480px){.age-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ─── Footer ─── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 24px 32px;margin-top:40px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px}
+.footer-brand{font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:700;color:var(--accent);margin-bottom:12px}
+.footer-desc{font-size:0.875rem;color:var(--text2);line-height:1.7}
+.footer-col h4{font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:16px}
+.footer-col a{display:block;font-size:0.875rem;color:var(--text2);margin-bottom:10px;transition:color var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:32px auto 0;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;color:var(--text2)}
+@media(max-width:768px){.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:8px;text-align:center}}
+
+/* ─── Toast ─── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:0.875rem;font-weight:600;z-index:999;transform:translateY(80px);opacity:0;transition:all 0.3s cubic-bezier(.4,0,.2,1)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─── Blog ─── */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.blog-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all var(--transition)}
+.blog-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.blog-thumb{height:160px;background:linear-gradient(135deg,rgba(79,110,247,0.15),rgba(124,58,237,0.15));display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.blog-body{padding:20px}
+.blog-tag{display:inline-block;background:rgba(79,110,247,0.1);color:var(--accent);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.blog-card h3{font-size:0.95rem;font-weight:600;margin-bottom:8px;line-height:1.4}
+.blog-card p{font-size:0.82rem;color:var(--text2);line-height:1.6}
+
+/* ─── Animations ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.page.active .calc-card{animation:fadeUp .35s ease}
+
+/* ─── Print ─── */
+@media print{.navbar,.page-back,.btn-row{display:none}.calc-card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+
+<!-- ─── Navbar ─── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="dot"></span>CalcHub
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#" class="active" onclick="showPage('home')">🏠 Home</a>
+    <a href="#" onclick="showPage('home');document.getElementById('tools-section').scrollIntoView({behavior:'smooth'})">🧮 Calculators</a>
+    <a href="#" onclick="showPage('blog')">📝 Blog</a>
+    <a href="#" onclick="showPage('about')">ℹ️ About</a>
+    <a href="#" onclick="showPage('contact')">✉️ Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">বাং</button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── Toast ─── -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="home-page">
+  <section class="hero">
+    <div class="hero-badge">✨ 7 Free Calculator Tools</div>
+    <h1 id="hero-title">All-in-One Calculator Tools for Everyone</h1>
+    <p id="hero-sub">Students, professionals & business owners — get instant answers without any complexity.</p>
+    <div class="hero-search">
+      <input type="text" id="searchInput" placeholder="Search calculators..." oninput="searchCalc(this.value)">
+      <button>Search</button>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Calculator Tools</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Forever</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Sign-up Needed</div></div>
+    <div class="stat"><div class="stat-num">⚡</div><div class="stat-label">Instant Results</div></div>
+  </div>
+
+  <div class="section" id="tools-section">
+    <div class="section-header">
+      <h2 id="tools-heading">Our Calculator Tools</h2>
+      <p id="tools-sub">Click any tool to open it instantly.</p>
+    </div>
+    <div class="tools-grid" id="toolsGrid">
+      <div class="tool-card" onclick="showPage('basic')">
+        <div class="tool-icon" style="background:rgba(79,110,247,0.12)">🔢</div>
+        <h3>Basic Calculator</h3>
+        <p>Perform everyday arithmetic: addition, subtraction, multiplication and division with ease.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+      <div class="tool-card" onclick="showPage('scientific')">
+        <div class="tool-icon" style="background:rgba(124,58,237,0.12)">🔬</div>
+        <h3>Scientific Calculator</h3>
+        <p>Advanced functions: trigonometry, logarithms, exponents, square roots and more.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+      <div class="tool-card" onclick="showPage('percentage')">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.12)">%</div>
+        <h3>Percentage Calculator</h3>
+        <p>Calculate percentages, find percentage change, and solve markup & discount problems.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+      <div class="tool-card" onclick="showPage('loan')">
+        <div class="tool-icon" style="background:rgba(245,158,11,0.12)">🏦</div>
+        <h3>Loan Calculator</h3>
+        <p>Compute monthly EMI, total interest paid, and full amortization for any loan.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+      <div class="tool-card" onclick="showPage('age')">
+        <div class="tool-icon" style="background:rgba(239,68,68,0.12)">🎂</div>
+        <h3>Age Calculator</h3>
+        <p>Find exact age in years, months, days, hours, and minutes from a birth date.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+      <div class="tool-card" onclick="showPage('bmi')">
+        <div class="tool-icon" style="background:rgba(20,184,166,0.12)">⚖️</div>
+        <h3>BMI Calculator</h3>
+        <p>Calculate Body Mass Index with an instant health category and visual gauge.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+      <div class="tool-card" onclick="showPage('gpa')">
+        <div class="tool-icon" style="background:rgba(168,85,247,0.12)">🎓</div>
+        <h3>GPA Calculator</h3>
+        <p>Calculate your Grade Point Average quickly by entering your courses and grades.</p>
+        <div class="tool-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog preview -->
+  <div class="section" style="border-top:1px solid var(--border)">
+    <div class="section-header">
+      <h2>From Our Blog</h2>
+      <p>Tips and guides for smarter financial & academic decisions.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb">💰</div>
+        <div class="blog-body">
+          <span class="blog-tag">Finance</span>
+          <h3>How to Calculate EMI Before Taking a Loan</h3>
+          <p>Understanding your monthly instalment before signing any loan agreement can save thousands.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">📊</div>
+        <div class="blog-body">
+          <span class="blog-tag">Health</span>
+          <h3>What Does Your BMI Really Mean?</h3>
+          <p>BMI is a starting point, not a verdict. Learn what healthy ranges look like for different body types.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">🎓</div>
+        <div class="blog-body">
+          <span class="blog-tag">Academic</span>
+          <h3>How to Improve Your GPA This Semester</h3>
+          <p>Small adjustments to your study strategy can significantly impact your cumulative GPA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BASIC CALCULATOR ═══════════════ -->
+<div class="page" id="page-basic">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(79,110,247,0.12)">🔢</div>
+      <h2>Basic Calculator</h2>
+      <p>Simple, fast arithmetic for everyday use.</p>
+    </div>
+    <div class="calc-display">
+      <div class="expr" id="basic-expr"></div>
+      <div class="num" id="basic-display">0</div>
+    </div>
+    <div class="calc-keys">
+      <button class="key key-clr" onclick="basicKey('C')">C</button>
+      <button class="key key-op" onclick="basicKey('±')">±</button>
+      <button class="key key-op" onclick="basicKey('%')">%</button>
+      <button class="key key-op" onclick="basicKey('/')">÷</button>
+      <button class="key key-num" onclick="basicKey('7')">7</button>
+      <button class="key key-num" onclick="basicKey('8')">8</button>
+      <button class="key key-num" onclick="basicKey('9')">9</button>
+      <button class="key key-op" onclick="basicKey('*')">×</button>
+      <button class="key key-num" onclick="basicKey('4')">4</button>
+      <button class="key key-num" onclick="basicKey('5')">5</button>
+      <button class="key key-num" onclick="basicKey('6')">6</button>
+      <button class="key key-op" onclick="basicKey('-')">−</button>
+      <button class="key key-num" onclick="basicKey('1')">1</button>
+      <button class="key key-num" onclick="basicKey('2')">2</button>
+      <button class="key key-num" onclick="basicKey('3')">3</button>
+      <button class="key key-op" onclick="basicKey('+')">+</button>
+      <button class="key key-num key-span2" onclick="basicKey('0')">0</button>
+      <button class="key key-num" onclick="basicKey('.')">.</button>
+      <button class="key key-eq" onclick="basicKey('=')">=</button>
+    </div>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn btn-secondary btn-sm" onclick="copyResult('basic-display')">📋 Copy Result</button>
+      <button class="btn btn-secondary btn-sm" onclick="basicKey('C')">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCIENTIFIC CALCULATOR ═══════════════ -->
+<div class="page" id="page-scientific">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(124,58,237,0.12)">🔬</div>
+      <h2>Scientific Calculator</h2>
+      <p>Advanced mathematical functions for students and engineers.</p>
+    </div>
+    <div class="calc-display">
+      <div class="expr" id="sci-expr"></div>
+      <div class="num" id="sci-display">0</div>
+    </div>
+    <div class="sci-keys">
+      <button class="key key-sci" onclick="sciFunc('sin')">sin</button>
+      <button class="key key-sci" onclick="sciFunc('cos')">cos</button>
+      <button class="key key-sci" onclick="sciFunc('tan')">tan</button>
+      <button class="key key-sci" onclick="sciFunc('log')">log</button>
+      <button class="key key-sci" onclick="sciFunc('ln')">ln</button>
+      <button class="key key-sci" onclick="sciFunc('sqrt')">√</button>
+      <button class="key key-sci" onclick="sciFunc('sq')">x²</button>
+      <button class="key key-sci" onclick="sciFunc('pow')">xʸ</button>
+      <button class="key key-sci" onclick="sciFunc('inv')">1/x</button>
+      <button class="key key-sci" onclick="sciFunc('pi')">π</button>
+    </div>
+    <div class="calc-keys">
+      <button class="key key-clr" onclick="sciKey('C')">C</button>
+      <button class="key key-op" onclick="sciKey('(')">(</button>
+      <button class="key key-op" onclick="sciKey(')')">)</button>
+      <button class="key key-op" onclick="sciKey('/')">÷</button>
+      <button class="key key-num" onclick="sciKey('7')">7</button>
+      <button class="key key-num" onclick="sciKey('8')">8</button>
+      <button class="key key-num" onclick="sciKey('9')">9</button>
+      <button class="key key-op" onclick="sciKey('*')">×</button>
+      <button class="key key-num" onclick="sciKey('4')">4</button>
+      <button class="key key-num" onclick="sciKey('5')">5</button>
+      <button class="key key-num" onclick="sciKey('6')">6</button>
+      <button class="key key-op" onclick="sciKey('-')">−</button>
+      <button class="key key-num" onclick="sciKey('1')">1</button>
+      <button class="key key-num" onclick="sciKey('2')">2</button>
+      <button class="key key-num" onclick="sciKey('3')">3</button>
+      <button class="key key-op" onclick="sciKey('+')">+</button>
+      <button class="key key-num key-span2" onclick="sciKey('0')">0</button>
+      <button class="key key-num" onclick="sciKey('.')">.</button>
+      <button class="key key-eq" onclick="sciKey('=')">=</button>
+    </div>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn btn-secondary btn-sm" onclick="copyResult('sci-display')">📋 Copy Result</button>
+      <button class="btn btn-secondary btn-sm" onclick="sciKey('C')">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PERCENTAGE CALCULATOR ═══════════════ -->
+<div class="page" id="page-percentage">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(16,185,129,0.12)">%</div>
+      <h2>Percentage Calculator</h2>
+      <p>Solve any percentage problem instantly.</p>
+    </div>
+    <div class="perc-tabs">
+      <button class="perc-tab active" onclick="percTab(0)">X% of Y</button>
+      <button class="perc-tab" onclick="percTab(1)">% Change</button>
+      <button class="perc-tab" onclick="percTab(2)">X is Y%</button>
+    </div>
+    <!-- Tab 0 -->
+    <div id="perc-panel-0">
+      <div class="form-row">
+        <div class="form-group"><label>Percentage (%)</label><input type="number" id="p0-pct" placeholder="e.g. 20" oninput="calcPerc(0)"></div>
+        <div class="form-group"><label>Of Value</label><input type="number" id="p0-val" placeholder="e.g. 500" oninput="calcPerc(0)"></div>
+      </div>
+    </div>
+    <!-- Tab 1 -->
+    <div id="perc-panel-1" style="display:none">
+      <div class="form-row">
+        <div class="form-group"><label>Original Value</label><input type="number" id="p1-orig" placeholder="e.g. 200" oninput="calcPerc(1)"></div>
+        <div class="form-group"><label>New Value</label><input type="number" id="p1-new" placeholder="e.g. 250" oninput="calcPerc(1)"></div>
+      </div>
+    </div>
+    <!-- Tab 2 -->
+    <div id="perc-panel-2" style="display:none">
+      <div class="form-row">
+        <div class="form-group"><label>X Value</label><input type="number" id="p2-x" placeholder="e.g. 45" oninput="calcPerc(2)"></div>
+        <div class="form-group"><label>Y Value</label><input type="number" id="p2-y" placeholder="e.g. 300" oninput="calcPerc(2)"></div>
+      </div>
+    </div>
+    <div class="result-box" id="perc-result">
+      <div class="result-label">Result</div>
+      <div class="result-value" id="perc-value"></div>
+      <div class="result-detail" id="perc-detail"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary btn-sm" onclick="copyText('perc-value')">📋 Copy</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetPerc()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ LOAN CALCULATOR ═══════════════ -->
+<div class="page" id="page-loan">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(245,158,11,0.12)">🏦</div>
+      <h2>Loan / EMI Calculator</h2>
+      <p>Calculate your monthly instalment and total interest.</p>
+    </div>
+    <div class="form-group"><label>Loan Amount (৳ / $)</label><input type="number" id="loan-amount" placeholder="e.g. 500000" oninput="calcLoan()"></div>
+    <div class="form-group">
+      <label>Annual Interest Rate (%)</label>
+      <div class="slider-row">
+        <input type="range" id="loan-rate-slider" min="1" max="30" step="0.1" value="10" oninput="document.getElementById('loan-rate').value=this.value;calcLoan()">
+        <span class="slider-val" id="loan-rate-disp">10%</span>
+      </div>
+      <input type="number" id="loan-rate" placeholder="e.g. 10" value="10" oninput="document.getElementById('loan-rate-slider').value=this.value;document.getElementById('loan-rate-disp').textContent=this.value+'%';calcLoan()" style="margin-top:8px">
+    </div>
+    <div class="form-group"><label>Loan Tenure (Years)</label><input type="number" id="loan-tenure" placeholder="e.g. 5" oninput="calcLoan()"></div>
+    <div class="result-box" id="loan-result">
+      <div class="result-label">Monthly EMI</div>
+      <div class="result-value" id="loan-emi"></div>
+      <div class="loan-breakdown" id="loan-breakdown"></div>
+      <div class="result-actions" style="margin-top:16px">
+        <button class="btn btn-secondary btn-sm" onclick="copyText('loan-emi')">📋 Copy EMI</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetLoan()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ AGE CALCULATOR ═══════════════ -->
+<div class="page" id="page-age">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(239,68,68,0.12)">🎂</div>
+      <h2>Age Calculator</h2>
+      <p>Find your exact age down to the minute.</p>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Date of Birth</label><input type="date" id="age-dob" oninput="calcAge()"></div>
+      <div class="form-group"><label>Calculate Up To</label><input type="date" id="age-to" oninput="calcAge()"></div>
+    </div>
+    <div class="result-box" id="age-result">
+      <div class="result-label">Your Age</div>
+      <div class="result-value" id="age-main"></div>
+      <div class="age-grid" id="age-grid"></div>
+      <div class="result-actions" style="margin-top:16px">
+        <button class="btn btn-secondary btn-sm" onclick="copyText('age-main')">📋 Copy</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetAge()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BMI CALCULATOR ═══════════════ -->
+<div class="page" id="page-bmi">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(20,184,166,0.12)">⚖️</div>
+      <h2>BMI Calculator</h2>
+      <p>Check your Body Mass Index and health category.</p>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Unit System</label>
+        <select id="bmi-unit" onchange="calcBMI()">
+          <option value="metric">Metric (kg / cm)</option>
+          <option value="imperial">Imperial (lbs / inches)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Age</label><input type="number" id="bmi-age" placeholder="e.g. 25" oninput="calcBMI()"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label id="bmi-wlabel">Weight (kg)</label><input type="number" id="bmi-weight" placeholder="e.g. 70" oninput="calcBMI()"></div>
+      <div class="form-group"><label id="bmi-hlabel">Height (cm)</label><input type="number" id="bmi-height" placeholder="e.g. 170" oninput="calcBMI()"></div>
+    </div>
+    <div class="result-box" id="bmi-result">
+      <div class="result-label">Your BMI</div>
+      <div class="result-value" id="bmi-value"></div>
+      <div class="bmi-gauge" id="bmi-gauge"></div>
+      <div class="bmi-categories">
+        <span class="bmi-cat uw">Underweight &lt;18.5</span>
+        <span class="bmi-cat nm">Normal 18.5–24.9</span>
+        <span class="bmi-cat ow">Overweight 25–29.9</span>
+        <span class="bmi-cat ob">Obese ≥30</span>
+      </div>
+      <div class="result-detail" id="bmi-detail"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary btn-sm" onclick="copyText('bmi-value')">📋 Copy</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetBMI()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ GPA CALCULATOR ═══════════════ -->
+<div class="page" id="page-gpa">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(168,85,247,0.12)">🎓</div>
+      <h2>GPA Calculator</h2>
+      <p>Enter your courses, credit hours, and grades to calculate GPA.</p>
+    </div>
+    <table class="gpa-table">
+      <thead><tr><th>Course</th><th>Credits</th><th>Grade</th><th></th></tr></thead>
+      <tbody id="gpa-rows"></tbody>
+    </table>
+    <div class="gpa-row-add" onclick="addGpaRow()">＋ Add Course</div>
+    <div class="result-box" id="gpa-result">
+      <div class="result-label">Cumulative GPA</div>
+      <div class="result-value" id="gpa-value"></div>
+      <div class="result-detail" id="gpa-detail"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary btn-sm" onclick="copyText('gpa-value')">📋 Copy</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetGPA()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BLOG PAGE ═══════════════ -->
+<div class="page" id="page-blog" style="max-width:1100px">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <h2 style="margin-bottom:8px">Calculator Tips & Guides</h2>
+  <p style="color:var(--text2);margin-bottom:32px">Learn how to make smarter decisions with numbers.</p>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-thumb">💰</div><div class="blog-body"><span class="blog-tag">Finance</span><h3>How to Calculate EMI Before Taking a Loan</h3><p>Knowing your EMI in advance helps you plan your monthly budget without surprises.</p></div></div>
+    <div class="blog-card"><div class="blog-thumb">📊</div><div class="blog-body"><span class="blog-tag">Health</span><h3>What Does Your BMI Really Mean?</h3><p>BMI gives a useful health snapshot — here's how to interpret your number correctly.</p></div></div>
+    <div class="blog-card"><div class="blog-thumb">🎓</div><div class="blog-body"><span class="blog-tag">Academic</span><h3>Boost Your GPA: Practical Strategies</h3><p>Small improvements in high-credit courses can have an outsized effect on your overall GPA.</p></div></div>
+    <div class="blog-card"><div class="blog-thumb">📐</div><div class="blog-body"><span class="blog-tag">Math</span><h3>Percentage Tricks You Wish You Knew Earlier</h3><p>Mental shortcuts for calculating tips, discounts and tax in everyday life.</p></div></div>
+    <div class="blog-card"><div class="blog-thumb">🎂</div><div class="blog-body"><span class="blog-tag">Fun</span><h3>How Old Are You — Really?</h3><p>Find out your age in weeks, days and even minutes with our Age Calculator.</p></div></div>
+    <div class="blog-card"><div class="blog-thumb">🔬</div><div class="blog-body"><span class="blog-tag">STEM</span><h3>When to Use a Scientific Calculator</h3><p>From physics homework to engineering projects — knowing your functions saves time.</p></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div class="page" id="page-about">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(79,110,247,0.12)">ℹ️</div>
+      <h2>About CalcHub</h2>
+    </div>
+    <p style="color:var(--text2);line-height:1.8;margin-bottom:16px">CalcHub is a free, privacy-first online calculator platform built for students, professionals, and everyday users. No sign-up, no ads in the way of your results — just fast, accurate calculations.</p>
+    <p style="color:var(--text2);line-height:1.8;margin-bottom:16px">All calculations happen <strong style="color:var(--text)">100% in your browser</strong>. We never collect or transmit your data.</p>
+    <p style="color:var(--text2);line-height:1.8">Available in <strong style="color:var(--text)">English</strong> and <strong style="color:var(--text)">বাংলা</strong> (Bengali). More languages coming soon.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div class="page" id="page-contact">
+  <button class="page-back" onclick="showPage('home')">← Back to Home</button>
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon" style="background:rgba(79,110,247,0.12)">✉️</div>
+      <h2>Contact Us</h2>
+      <p>Have feedback or found a bug? Let us know.</p>
+    </div>
+    <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your name"></div>
+    <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Message</label><input type="text" placeholder="Your message..." style="height:80px;padding-top:14px"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showToast('✅ Message sent! We\'ll get back to you soon.')">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">◉ CalcHub</div>
+      <p class="footer-desc">Free online calculator tools for everyone. Fast, private, and always available.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Calculators</h4>
+      <a href="#" onclick="showPage('basic')">Basic</a>
+      <a href="#" onclick="showPage('scientific')">Scientific</a>
+      <a href="#" onclick="showPage('percentage')">Percentage</a>
+      <a href="#" onclick="showPage('loan')">Loan / EMI</a>
+    </div>
+    <div class="footer-col">
+      <h4>More</h4>
+      <a href="#" onclick="showPage('age')">Age</a>
+      <a href="#" onclick="showPage('bmi')">BMI</a>
+      <a href="#" onclick="showPage('gpa')">GPA</a>
+      <a href="#" onclick="showPage('about')">About</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 CalcHub — All rights reserved</span>
+    <span>Made with ❤️ for everyone</span>
+  </div>
+</footer>
+
+<script>
+// ─── i18n ───
+const i18n = {
+  en: {
+    heroTitle: 'All-in-One Calculator Tools for Everyone',
+    heroSub: 'Students, professionals & business owners — get instant answers without any complexity.',
+    toolsHeading: 'Our Calculator Tools',
+    toolsSub: 'Click any tool to open it instantly.',
+  },
+  bn: {
+    heroTitle: 'সবার জন্য অল-ইন-ওয়ান ক্যালকুলেটর টুলস',
+    heroSub: 'শিক্ষার্থী, পেশাদার ও ব্যবসায়ীদের জন্য তাৎক্ষণিক সমাধান।',
+    toolsHeading: 'আমাদের ক্যালকুলেটর টুলস',
+    toolsSub: 'যেকোনো টুলে ক্লিক করুন।',
+  }
+};
+let lang = 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'bn' : 'en';
+  document.getElementById('langBtn').textContent = lang === 'en' ? 'বাং' : 'EN';
+  const t = i18n[lang];
+  document.getElementById('hero-title').textContent = t.heroTitle;
+  document.getElementById('hero-sub').textContent = t.heroSub;
+  document.getElementById('tools-heading').textContent = t.toolsHeading;
+  document.getElementById('tools-sub').textContent = t.toolsSub;
+}
+
+// ─── Theme ───
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ─── Navigation ───
+function showPage(name) {
+  document.querySelectorAll('.page,[id$="-page"]').forEach(el => el.classList.remove('active'));
+  if (name === 'home') {
+    document.getElementById('home-page').style.display = '';
+    document.querySelectorAll('.page').forEach(p => p.style.display = '');
+  } else {
+    document.getElementById('home-page').style.display = 'none';
+    const target = document.getElementById('page-' + name);
+    if (target) { target.style.display = ''; target.classList.add('active'); }
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Init: hide all pages except home
+document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+
+// ─── Search ───
+function searchCalc(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.tool-card').forEach(card => {
+    card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+
+// ─── Toast ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── Copy helpers ───
+function copyText(id) {
+  const v = document.getElementById(id)?.textContent;
+  if (!v) return;
+  navigator.clipboard.writeText(v).then(() => showToast('📋 Copied: ' + v));
+}
+function copyResult(id) { copyText(id); }
+
+// ═══════════ BASIC CALCULATOR ═══════════
+let bExpr = '', bCurrent = '0', bNewNum = true, bLastOp = '';
+function basicKey(k) {
+  const disp = document.getElementById('basic-display');
+  const exprEl = document.getElementById('basic-expr');
+  if (k === 'C') { bExpr=''; bCurrent='0'; bNewNum=true; bLastOp=''; }
+  else if (k === '±') { bCurrent = bCurrent.startsWith('-') ? bCurrent.slice(1) : '-'+bCurrent; }
+  else if (k === '%') { bCurrent = String(parseFloat(bCurrent)/100); }
+  else if (k === '=') {
+    try {
+      const full = bExpr + bCurrent;
+      exprEl.textContent = full + ' =';
+      bCurrent = String(eval(full.replace(/÷/g,'/').replace(/×/g,'*')));
+      if(isNaN(bCurrent)||!isFinite(bCurrent)) bCurrent='Error';
+      bExpr=''; bNewNum=true;
+    } catch { bCurrent='Error'; }
+  } else if (['+','-','*','/'].includes(k)) {
+    bExpr = bExpr + bCurrent + k;
+    bNewNum = true;
+  } else if (k === '.') {
+    if (bNewNum) { bCurrent='0.'; bNewNum=false; }
+    else if (!bCurrent.includes('.')) bCurrent += '.';
+  } else {
+    if (bNewNum) { bCurrent=k; bNewNum=false; }
+    else bCurrent = (bCurrent==='0') ? k : bCurrent+k;
+  }
+  if (k!=='=') exprEl.textContent = bExpr;
+  disp.textContent = bCurrent.length>14 ? parseFloat(bCurrent).toExponential(6) : bCurrent;
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('page-basic').classList.contains('active')) {
+    const map = {'Enter':'=','Backspace':'C','Escape':'C'};
+    const k = map[e.key] || (['0123456789.+-*/'].includes(e.key) ? e.key : null);
+    if (k) basicKey(k);
+  }
+});
+
+// ═══════════ SCIENTIFIC CALCULATOR ═══════════
+let sExpr='', sCurrent='0', sNewNum=true;
+function sciKey(k) {
+  const disp = document.getElementById('sci-display');
+  const exprEl = document.getElementById('sci-expr');
+  if (k==='C') { sExpr=''; sCurrent='0'; sNewNum=true; }
+  else if (k==='=') {
+    try {
+      const full = sExpr + sCurrent;
+      exprEl.textContent = full + ' =';
+      sCurrent = String(eval(full));
+      if(isNaN(sCurrent)||!isFinite(sCurrent)) sCurrent='Error';
+      sExpr=''; sNewNum=true;
+    } catch { sCurrent='Error'; }
+  } else if (['+','-','*','/','(',')'].includes(k)) {
+    sExpr += sCurrent + k; sNewNum=true;
+  } else if (k==='.') {
+    if (sNewNum) { sCurrent='0.'; sNewNum=false; }
+    else if (!sCurrent.includes('.')) sCurrent+='.';
+  } else {
+    if (sNewNum) { sCurrent=k; sNewNum=false; }
+    else sCurrent = (sCurrent==='0')?k:sCurrent+k;
+  }
+  if (k!=='=') exprEl.textContent = sExpr;
+  disp.textContent = sCurrent.length>14 ? parseFloat(sCurrent).toExponential(6) : sCurrent;
+}
+function sciFunc(fn) {
+  const n = parseFloat(sCurrent);
+  const map = {
+    sin: v => Math.sin(v*Math.PI/180),
+    cos: v => Math.cos(v*Math.PI/180),
+    tan: v => Math.tan(v*Math.PI/180),
+    log: v => Math.log10(v),
+    ln:  v => Math.log(v),
+    sqrt:v => Math.sqrt(v),
+    sq:  v => v*v,
+    inv: v => 1/v,
+    pi:  ()=> Math.PI,
+    pow: v => { sExpr += v+'^'; sNewNum=true; document.getElementById('sci-expr').textContent=sExpr; return null; }
+  };
+  if (fn==='pi') { sCurrent=String(Math.PI); sNewNum=false; }
+  else if (fn==='pow') { sExpr += sCurrent+'**'; sCurrent='0'; sNewNum=true; document.getElementById('sci-expr').textContent=sExpr; return; }
+  else if (map[fn]) {
+    const r = map[fn](n);
+    sCurrent = r===null?sCurrent:String(parseFloat(r.toFixed(10)));
+    sNewNum = false;
+  }
+  document.getElementById('sci-display').textContent = sCurrent;
+}
+
+// ═══════════ PERCENTAGE CALCULATOR ═══════════
+let percActive = 0;
+function percTab(i) {
+  percActive = i;
+  document.querySelectorAll('.perc-tab').forEach((t,idx)=>t.classList.toggle('active',idx===i));
+  [0,1,2].forEach(j => document.getElementById('perc-panel-'+j).style.display = j===i?'':'none');
+  document.getElementById('perc-result').classList.remove('show');
+}
+function calcPerc(tab) {
+  let result, detail;
+  if (tab===0) {
+    const p=parseFloat(document.getElementById('p0-pct').value), v=parseFloat(document.getElementById('p0-val').value);
+    if(isNaN(p)||isNaN(v))return;
+    result=(p/100)*v; detail=`${p}% of ${v} = ${result}`;
+  } else if (tab===1) {
+    const o=parseFloat(document.getElementById('p1-orig').value), n=parseFloat(document.getElementById('p1-new').value);
+    if(isNaN(o)||isNaN(n))return;
+    result=((n-o)/o)*100; detail=`Change from ${o} to ${n} = ${result.toFixed(2)}%`;
+    document.getElementById('perc-value').textContent=result.toFixed(2)+'%';
+    document.getElementById('perc-detail').textContent=detail;
+    document.getElementById('perc-result').classList.add('show'); return;
+  } else {
+    const x=parseFloat(document.getElementById('p2-x').value), y=parseFloat(document.getElementById('p2-y').value);
+    if(isNaN(x)||isNaN(y))return;
+    result=(x/y)*100; detail=`${x} is ${result.toFixed(2)}% of ${y}`;
+    document.getElementById('perc-value').textContent=result.toFixed(2)+'%';
+    document.getElementById('perc-detail').textContent=detail;
+    document.getElementById('perc-result').classList.add('show'); return;
+  }
+  document.getElementById('perc-value').textContent=result.toFixed(2);
+  document.getElementById('perc-detail').textContent=detail;
+  document.getElementById('perc-result').classList.add('show');
+}
+function resetPerc() {
+  ['p0-pct','p0-val','p1-orig','p1-new','p2-x','p2-y'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('perc-result').classList.remove('show');
+}
+
+// ─── Loan Rate Slider Sync ───
+document.getElementById('loan-rate-slider').addEventListener('input', function() {
+  document.getElementById('loan-rate-disp').textContent = this.value + '%';
+});
+
+// ═══════════ LOAN CALCULATOR ═══════════
+function calcLoan() {
+  const P = parseFloat(document.getElementById('loan-amount').value);
+  const r = parseFloat(document.getElementById('loan-rate').value) / 100 / 12;
+  const n = parseFloat(document.getElementById('loan-tenure').value) * 12;
+  if (!P||!r||!n||isNaN(P)||isNaN(r)||isNaN(n)) return;
+  const emi = (P * r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+  const total = emi * n;
+  const interest = total - P;
+  document.getElementById('loan-emi').textContent = '৳ ' + emi.toFixed(2);
+  document.getElementById('loan-breakdown').innerHTML = `
+    <div class="breakdown-item"><div class="bi-label">Principal</div><div class="bi-val" style="color:var(--accent)">৳ ${P.toLocaleString()}</div></div>
+    <div class="breakdown-item"><div class="bi-label">Total Interest</div><div class="bi-val" style="color:var(--warning)">৳ ${interest.toFixed(0)}</div></div>
+    <div class="breakdown-item"><div class="bi-label">Total Payment</div><div class="bi-val" style="color:var(--success)">৳ ${total.toFixed(0)}</div></div>
+    <div class="breakdown-item"><div class="bi-label">Tenure</div><div class="bi-val">${n} months</div></div>`;
+  document.getElementById('loan-result').classList.add('show');
+}
+function resetLoan() {
+  ['loan-amount','loan-rate','loan-tenure'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('loan-rate-slider').value=10;
+  document.getElementById('loan-rate-disp').textContent='10%';
+  document.getElementById('loan-result').classList.remove('show');
+}
+
+// ═══════════ AGE CALCULATOR ═══════════
+function calcAge() {
+  const dob = new Date(document.getElementById('age-dob').value);
+  const to  = new Date(document.getElementById('age-to').value);
+  if (!document.getElementById('age-dob').value || !document.getElementById('age-to').value || dob > to) return;
+  let years = to.getFullYear()-dob.getFullYear();
+  let months= to.getMonth()-dob.getMonth();
+  let days  = to.getDate()-dob.getDate();
+  if (days<0) { months--; days+=new Date(to.getFullYear(),to.getMonth(),0).getDate(); }
+  if (months<0) { years--; months+=12; }
+  const totalDays = Math.floor((to-dob)/(1000*60*60*24));
+  const totalHours= totalDays*24;
+  const totalMins = totalHours*60;
+  const totalWeeks= Math.floor(totalDays/7);
+  document.getElementById('age-main').textContent = `${years} years, ${months} months, ${days} days`;
+  document.getElementById('age-grid').innerHTML = `
+    <div class="age-item"><div class="ai-num">${years}</div><div class="ai-label">Years</div></div>
+    <div class="age-item"><div class="ai-num">${months}</div><div class="ai-label">Months</div></div>
+    <div class="age-item"><div class="ai-num">${days}</div><div class="ai-label">Days</div></div>
+    <div class="age-item"><div class="ai-num">${totalWeeks.toLocaleString()}</div><div class="ai-label">Total Weeks</div></div>
+    <div class="age-item"><div class="ai-num">${totalDays.toLocaleString()}</div><div class="ai-label">Total Days</div></div>
+    <div class="age-item"><div class="ai-num">${totalHours.toLocaleString()}</div><div class="ai-label">Total Hours</div></div>`;
+  document.getElementById('age-result').classList.add('show');
+}
+function resetAge() {
+  document.getElementById('age-dob').value='';
+  document.getElementById('age-to').value='';
+  document.getElementById('age-result').classList.remove('show');
+}
+// Set today's date as default
+document.getElementById('age-to').valueAsDate = new Date();
+
+// ═══════════ BMI CALCULATOR ═══════════
+function calcBMI() {
+  const unit = document.getElementById('bmi-unit').value;
+  let w = parseFloat(document.getElementById('bmi-weight').value);
+  let h = parseFloat(document.getElementById('bmi-height').value);
+  document.getElementById('bmi-wlabel').textContent = unit==='metric' ? 'Weight (kg)' : 'Weight (lbs)';
+  document.getElementById('bmi-hlabel').textContent = unit==='metric' ? 'Height (cm)' : 'Height (inches)';
+  if (!w||!h||isNaN(w)||isNaN(h)) return;
+  if (unit==='imperial') { w=w*0.453592; h=h*2.54; }
+  const bmi = w / ((h/100)**2);
+  let cat, color, catClass;
+  if (bmi<18.5){ cat='Underweight'; color='#3b82f6'; catClass='uw'; }
+  else if(bmi<25){ cat='Normal Weight'; color='#10b981'; catClass='nm'; }
+  else if(bmi<30){ cat='Overweight'; color='#f59e0b'; catClass='ow'; }
+  else { cat='Obese'; color='#ef4444'; catClass='ob'; }
+  document.getElementById('bmi-value').textContent = bmi.toFixed(1) + ' — ' + cat;
+  document.getElementById('bmi-value').style.color = color;
+  // Gauge
+  const pct = Math.min((bmi/40)*100,100);
+  document.getElementById('bmi-gauge').innerHTML = `
+    <svg viewBox="0 0 280 80" width="280" height="80">
+      <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3b82f6"/>
+        <stop offset="40%" stop-color="#10b981"/>
+        <stop offset="65%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#ef4444"/>
+      </linearGradient></defs>
+      <rect x="10" y="30" width="260" height="16" rx="8" fill="url(#g)" opacity="0.25"/>
+      <rect x="10" y="30" width="${2.6*pct}" height="16" rx="8" fill="url(#g)"/>
+      <circle cx="${10+2.6*pct}" cy="38" r="10" fill="${color}" stroke="var(--surface)" stroke-width="3"/>
+      <text x="${10+2.6*pct}" y="70" text-anchor="middle" fill="${color}" font-size="13" font-family="Inter" font-weight="600">${bmi.toFixed(1)}</text>
+    </svg>`;
+  document.getElementById('bmi-detail').textContent = `A BMI of ${bmi.toFixed(1)} falls in the "${cat}" range. Consult a healthcare professional for personalised advice.`;
+  document.getElementById('bmi-result').classList.add('show');
+}
+function resetBMI() {
+  ['bmi-weight','bmi-height','bmi-age'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('bmi-result').classList.remove('show');
+}
+
+// ═══════════ GPA CALCULATOR ═══════════
+const gradePoints = {A:4,B:3,C:2,D:1,F:0,'A+':4.3,'A-':3.7,'B+':3.3,'B-':2.7,'C+':2.3,'C-':1.7,'D+':1.3,'D-':0.7};
+let gpaRows = 0;
+function addGpaRow() {
+  gpaRows++;
+  const id = 'row-'+gpaRows;
+  const tr = document.createElement('tr'); tr.id=id;
+  tr.innerHTML = `
+    <td><input type="text" placeholder="Course ${gpaRows}" style="width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:8px;font-size:0.85rem;color:var(--text);outline:none"></td>
+    <td><input type="number" placeholder="3" min="1" max="6" style="width:60px;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:8px;font-size:0.85rem;color:var(--text);outline:none" oninput="recalcGPA()"></td>
+    <td><select style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:8px;font-size:0.85rem;color:var(--text);outline:none" onchange="recalcGPA()">
+      <option>A+</option><option>A</option><option selected>B+</option><option>B</option><option>B-</option>
+      <option>C+</option><option>C</option><option>C-</option><option>D</option><option>F</option>
+    </select></td>
+    <td><button class="gpa-remove" onclick="removeGpaRow('${id}')">✕</button></td>`;
+  document.getElementById('gpa-rows').appendChild(tr);
+  recalcGPA();
+}
+function removeGpaRow(id) { document.getElementById(id)?.remove(); recalcGPA(); }
+function recalcGPA() {
+  const rows = document.querySelectorAll('#gpa-rows tr');
+  let totalPts=0, totalCreds=0;
+  rows.forEach(row => {
+    const cred = parseFloat(row.querySelectorAll('input')[1]?.value)||0;
+    const grade = row.querySelector('select')?.value||'F';
+    const pts = gradePoints[grade]??0;
+    totalCreds+=cred; totalPts+=pts*cred;
+  });
+  if(!totalCreds) { document.getElementById('gpa-result').classList.remove('show'); return; }
+  const gpa = totalPts/totalCreds;
+  document.getElementById('gpa-value').textContent = gpa.toFixed(2) + ' / 4.0';
+  let standing = gpa>=3.7?'Summa Cum Laude':gpa>=3.3?'Magna Cum Laude':gpa>=3.0?'Cum Laude':gpa>=2.0?'Good Standing':'At Risk';
+  document.getElementById('gpa-detail').textContent = `Total credits: ${totalCreds} · Academic standing: ${standing}`;
+  document.getElementById('gpa-result').classList.add('show');
+}
+function resetGPA() {
+  document.getElementById('gpa-rows').innerHTML=''; gpaRows=0;
+  document.getElementById('gpa-result').classList.remove('show');
+}
+// Init GPA with 3 rows
+[1,2,3].forEach(()=>addGpaRow());
+</script>
+</body>
+</html>
